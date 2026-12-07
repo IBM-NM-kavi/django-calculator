@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Calculator</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #d9c5ff, #f5d9ff);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .calculator {
+            background: white;
+            padding: 30px;
+            width: 320px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px #888;
+            text-align: center;
+        }
+
+        h1 {
+            color: #7042b8;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 95%;
+            padding: 13px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #8050d8;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #592eaa;
+        }
+
+        .result {
+            background: #eee5ff;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+            color: #542c96;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <h1>My Calculator</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="number"
+               step="any"
+               name="num1"
+               placeholder="Enter first number"
+               required>
+
+        <select name="operation">
+            <option value="add">Addition (+)</option>
+            <option value="subtract">Subtraction (-)</option>
+            <option value="multiply">Multiplication (×)</option>
+            <option value="divide">Division (÷)</option>
+            <option value="percentage">Percentage (%)</option>
+            <option value="square">Square (x²)</option>
+            <option value="sqrt">Square Root (√)</option>
+        </select>
+
+        <input type="number"
+               step="any"
+               name="num2"
+               placeholder="Enter second number">
+
+        <button type="submit">Calculate</button>
+
+    </form>
+
+    {% if result != None %}
+        <div class="result">
+            Result: {{ result }}
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
